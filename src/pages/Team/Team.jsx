@@ -53,7 +53,7 @@ function MemberCard({ member }) {
 export default function Team() {
   return (
     <section id="team" className="scroll-mt-16 bg-white">
-      <div className="pt-20 px-6">
+      <div className="pt-30 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl font-bold text-blue-10 mb-4">ToGather 소개</h1>
           <p className="text-grey-8 text-lg max-w-3xl mx-auto">
@@ -83,7 +83,7 @@ export default function Team() {
       </section>
 
       {/* Team cards */}
-      <section className="pt-6 pb-16 px-5">
+      <section className="pt-6 pb-30 px-5">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {teamMembers.map((member) => (

@@ -92,7 +92,7 @@ export default function Guide() {
 
   return (
     <section id="guide" className="scroll-mt-16">
-      <div className="pt-20 px-6 bg-bluegrey-1">
+      <div className="pt-30 px-6 bg-bluegrey-1">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl font-bold text-blue-10 mb-4">도입 방법</h1>
           <p className="text-grey-8 text-lg max-w-2xl mx-auto">
@@ -101,7 +101,7 @@ export default function Guide() {
         </div>
       </div>
 
-      <section className="py-16 px-6 bg-bluegrey-1">
+      <section className="py-30 px-6 bg-bluegrey-1">
         <div className="max-w-4xl mx-auto">
           <div
             className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6"

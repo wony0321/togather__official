@@ -18,7 +18,7 @@ export const pricingPlans = [
     price: 29900,
     priceUnit: "월",
     setupFee: 0,
-    description: "교인 100명 이하 소규모 교회에 적합한 요금제",
+    description: "소규모 교회에 적합한 요금제",
     cta: "시작하기",
   },
   {
@@ -29,7 +29,7 @@ export const pricingPlans = [
     price: 39900,
     priceUnit: "월",
     setupFee: 250000,
-    description: "교인 101~300명 중규모 교회에 적합한 요금제",
+    description: "중규모 교회에 적합한 요금제",
     cta: "시작하기",
   },
   {
@@ -40,7 +40,7 @@ export const pricingPlans = [
     price: 59900,
     priceUnit: "월",
     setupFee: 500000,
-    description: "교인 301명 이상 대규모 교회에 적합한 요금제",
+    description: "대규모 교회에 적합한 요금제",
     cta: "시작하기",
   },
 ];

@@ -15,21 +15,23 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
-            <h4 className="text-white text-sm font-semibold mb-3">서비스</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#service" className="hover:text-white transition-colors">서비스 소개</a></li>
-              <li><a href="#pricing" className="hover:text-white transition-colors">요금제</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">도입 문의</a></li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-4 md:contents">
+            <div>
+              <h4 className="text-white text-sm font-semibold mb-3">서비스</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#service" className="hover:text-white transition-colors">서비스 소개</a></li>
+                <li><a href="#pricing" className="hover:text-white transition-colors">요금제</a></li>
+                <li><a href="#contact" className="hover:text-white transition-colors">도입 문의</a></li>
+              </ul>
+            </div>
 
-          <div>
-            <h4 className="text-white text-sm font-semibold mb-3">회사</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#team" className="hover:text-white transition-colors">회사 소개</a></li>
-              <li><a href="mailto:togather2511@gmail.com" className="hover:text-white transition-colors">togather2511@gmail.com</a></li>
-            </ul>
+            <div>
+              <h4 className="text-white text-sm font-semibold mb-3">회사</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#team" className="hover:text-white transition-colors">회사 소개</a></li>
+                <li><a href="mailto:togather2511@gmail.com" className="hover:text-white transition-colors">togather2511@gmail.com</a></li>
+              </ul>
+            </div>
           </div>
         </div>
 
