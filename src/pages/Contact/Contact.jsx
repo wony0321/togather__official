@@ -72,7 +72,8 @@ export default function Contact() {
       );
       setStatus("success");
       setForm(initialForm);
-    } catch {
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
       setStatus("error");
     }
   };
