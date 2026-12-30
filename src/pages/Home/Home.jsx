@@ -51,7 +51,20 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section id="home" className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center bg-bluegrey-1 py-20 scroll-mt-16">
+      <section
+        id="home"
+        className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center bg-bluegrey-1 pt-16 pb-24 scroll-mt-16"
+      >
+        {/* 배경 글로우 */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(900px 480px at 50% 0%, rgba(61,85,136,0.16) 0%, rgba(61,85,136,0.06) 42%, rgba(250,250,251,0) 72%)",
+          }}
+        />
+
         {/* 배경 워터마크 텍스트 (좌우 무한 이동) */}
         <div className="absolute inset-x-0 bottom-10 overflow-hidden pointer-events-none select-none" aria-hidden="true">
           <div className="marquee-track">
@@ -66,24 +79,13 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative w-full">
-          {/* 좌측 장식: 웹 + 앱 겹침 미리보기 (화면 끝까지, 헤드라인 중앙 정렬에 영향 없음) */}
-          <div className="hidden md:block absolute left-0 top-4/5 -translate-y-1/2 w-[42%] -ml-[clamp(4rem,13.5rem_-_10.7vw,8.5rem)]">
-            <img
-              src="/mockups/web-preview.png"
-              alt="ToGather 웹 미리보기"
-              className="w-[120%] -ml-15 rounded-r-xl shadow-xl shadow-blue-2 border border-blue-2"
-            />
-            <img
-              src="/mockups/mobile-preview.png"
-              alt="ToGather 앱 미리보기"
-              className="absolute -bottom-15 right-2 w-44 rounded-[2rem]"
-            />
-          </div>
-
-          {/* 헤드라인: 화면 정중앙 */}
-          <div className="relative z-10 text-center px-6">
-            <h1 className="relative text-4xl md:text-5xl font-bold text-blue-10 mb-6 leading-relaxed">
+        <div className="relative z-10 w-full px-6">
+          {/* 헤드라인 */}
+          <div className="text-center">
+            <span className="inline-flex items-center px-4 py-1.5 mb-6 rounded-full bg-white border border-blue-2 text-xs md:text-sm font-semibold text-primary shadow-sm">
+              중소형 교회를 위한 All-in-One 웹·앱 서비스
+            </span>
+            <h1 className="relative text-4xl md:text-5xl font-bold text-blue-10 leading-relaxed">
               {/* 공간 확보용: 최종 텍스트를 보이지 않게 렌더링해 타이핑 중 높이 변화를 막음 */}
               <span className="invisible" aria-hidden="true">
                 {HEADLINE_LINE_1}<br />
@@ -94,65 +96,69 @@ export default function Home() {
                 <span className="text-primary">{headlineLine2}</span>
               </span>
             </h1>
+            <p className="mt-6 text-base md:text-lg text-grey-8 leading-relaxed">
+              홈페이지·앱·스마트 주보·교적부를 한 번에.
+              <br className="sm:hidden" /> 개발팀 없이도 교회가 직접 운영합니다.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#contact"
+                className="px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold shadow-lg shadow-blue-2 hover:bg-blue-7 transition-colors"
+              >
+                도입 문의하기
+              </a>
+              <a
+                href="#service"
+                className="px-6 py-3 rounded-full bg-white border border-blue-2 text-sm font-semibold text-primary hover:border-primary transition-colors"
+              >
+                서비스 둘러보기
+              </a>
+            </div>
           </div>
 
-          {/* 우측 여백: 떠다니는 해시태그 (데스크톱) */}
-          <div className="hidden lg:block absolute inset-y-0 right-0 w-[26%] pointer-events-none" aria-hidden="true">
+          {/* 디바이스 목업: 웹 + 앱 */}
+          <div className="relative mx-auto mt-14 w-full max-w-4xl">
+            <img
+              src="/mockups/hero-web.webp"
+              alt="ToGather로 만든 교회 홈페이지 화면"
+              className="w-[82%] sm:w-[76%] mx-auto"
+            />
+            <img
+              src="/mockups/hero-app.webp"
+              alt="ToGather 교회 앱 홈 화면"
+              className="floating-badge absolute right-0 bottom-6 w-[26%] sm:w-[22%] drop-shadow-2xl"
+            />
+
+            {/* 떠다니는 해시태그 */}
             <span
-              className="floating-badge absolute -top-30 right-150 inline-flex items-center px-4 py-2 bg-white border border-blue-1 rounded-full text-lg font-semibold text-primary whitespace-nowrap"
+              className="floating-badge absolute -top-4 left-0 sm:left-4 inline-flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-white border border-blue-2 rounded-full text-xs sm:text-base font-semibold text-primary whitespace-nowrap shadow-sm"
               style={{ animationDelay: "0s" }}
-            >
-              # 교회 All-in-One 디지털 플랫폼
-            </span>
-            <span
-              className="floating-badge absolute top-0 right-30 inline-flex items-center px-4 py-2 bg-blue-1 rounded-full text-lg font-semibold text-primary whitespace-nowrap"
-              style={{ animationDelay: "0.8s" }}
-            >
-              # 같이, 가치있게
-            </span>
-            <span
-              className="floating-badge absolute top-[60%] right-100 inline-flex items-center px-4 py-2 bg-blue-9 rounded-full text-lg font-semibold text-blue-1 whitespace-nowrap"
-              style={{ animationDelay: "1.8s" }}
+              aria-hidden="true"
             >
               # 스마트 주보
             </span>
             <span
-              className="floating-badge absolute -bottom-20 right-70 inline-flex items-center px-4 py-2 bg-blue-9 rounded-full text-lg font-semibold text-blue-1 whitespace-nowrap"
-              style={{ animationDelay: "2.8s" }}
+              className="floating-badge absolute top-10 right-0 sm:right-2 inline-flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-blue-1 rounded-full text-xs sm:text-base font-semibold text-primary whitespace-nowrap"
+              style={{ animationDelay: "0.8s" }}
+              aria-hidden="true"
+            >
+              # 같이, 가치있게
+            </span>
+            <span
+              className="floating-badge absolute bottom-28 left-0 sm:-left-2 inline-flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-blue-9 rounded-full text-xs sm:text-base font-semibold text-blue-1 whitespace-nowrap"
+              style={{ animationDelay: "1.8s" }}
+              aria-hidden="true"
             >
               # 교적부
             </span>
+            <span
+              className="floating-badge hidden sm:inline-flex absolute bottom-12 left-16 items-center px-5 py-2.5 bg-white border border-blue-2 rounded-full text-base font-semibold text-primary whitespace-nowrap shadow-sm"
+              style={{ animationDelay: "2.8s" }}
+              aria-hidden="true"
+            >
+              # 성경 필사
+            </span>
           </div>
-
-          {/* 해시태그 (모바일/태블릿): 헤드라인 위 2개는 대각선, 아래 2개는 좌우로 분리 배치 */}
-          <span
-            className="floating-badge lg:hidden pointer-events-none absolute left-4 -top-16 max-w-[45%] whitespace-normal inline-flex items-center px-3 py-1.5 bg-white border border-blue-1 rounded-full text-xs font-semibold text-primary"
-            style={{ animationDelay: "0s" }}
-            aria-hidden="true"
-          >
-            # 교회 All-in-One 디지털 플랫폼
-          </span>
-          <span
-            className="floating-badge lg:hidden pointer-events-none absolute right-4 -top-6 inline-flex items-center px-3 py-1.5 bg-blue-1 rounded-full text-xs font-semibold text-primary whitespace-nowrap"
-            style={{ animationDelay: "0.8s" }}
-            aria-hidden="true"
-          >
-            # 같이, 가치있게
-          </span>
-          <span
-            className="floating-badge lg:hidden pointer-events-none absolute left-4 -bottom-12 inline-flex items-center px-3 py-1.5 bg-blue-9 rounded-full text-xs font-semibold text-blue-1 whitespace-nowrap"
-            style={{ animationDelay: "1.8s" }}
-            aria-hidden="true"
-          >
-            # 스마트 주보
-          </span>
-          <span
-            className="floating-badge lg:hidden pointer-events-none absolute right-4 -bottom-12 inline-flex items-center px-3 py-1.5 bg-blue-9 rounded-full text-xs font-semibold text-blue-1 whitespace-nowrap"
-            style={{ animationDelay: "2.8s" }}
-            aria-hidden="true"
-          >
-            # 교적부
-          </span>
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { teamMembers } from "@/data/team";
 import yewonImage from "./예원.svg";
 import eungyeolImage from "./은결.svg";
@@ -61,6 +62,16 @@ export default function Team() {
             교회 소식과 일정, 행사와 교인 정보가 여러 곳에 흩어져 있으면 교회와 성도가 함께 움직이기 어렵습니다. <br/>
             ToGather는 교회 운영을 한곳에 모아 모두가 같은 소식을 나누고 함께 참여할 수 있도록 돕고 싶습니다.
           </p>
+          <a
+            href="/intro/index.html"
+            target="togather-intro"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold shadow-lg shadow-blue-2 hover:bg-blue-7 transition-colors"
+          >
+            서비스 소개서 보기
+            <ExternalLink className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+            <span className="sr-only">(새 창)</span>
+          </a>
         </div>
       </div>
 
