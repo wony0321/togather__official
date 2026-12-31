@@ -23,6 +23,8 @@ const initialForm = {
 const managementMethods = ["엑셀/종이", "다른 교적 프로그램", "따로 쓰는 게 없어요"];
 const inquiryTypes = ["상담 신청", "가격·요금 문의", "데모 요청", "기타"];
 
+const requiredFields = ["orgName", "region", "contactName", "email"];
+
 const inputCls = "w-full px-4 py-2.5 border border-bluegrey-3 rounded-xl text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary";
 const selectCls = `${inputCls} bg-white select-arrow`;
 
@@ -40,6 +42,8 @@ export default function Contact() {
     clearSelectedMemberRange();
   }, [selectedMemberRange, clearSelectedMemberRange]);
 
+  const isComplete = form.privacy && requiredFields.every((key) => form[key].trim());
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
@@ -47,7 +51,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.privacy) return;
+    if (!isComplete) return;
     setStatus("submitting");
     const orEmpty = (value) => value || "미입력";
     try {
@@ -216,7 +220,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={status === "submitting" || !form.privacy}
+                disabled={status === "submitting" || !isComplete}
                 className="w-full py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-blue-7 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === "submitting" ? "접수 중..." : "문의 접수하기"}
